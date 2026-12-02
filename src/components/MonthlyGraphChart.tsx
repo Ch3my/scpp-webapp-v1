@@ -111,7 +111,7 @@ function MonthlyGraphChart(_props: unknown, ref: React.Ref<unknown>) {
                         >
                             <CartesianGrid vertical={false} />
                             <XAxis
-                                dataKey="month"
+                                dataKey="key"
                                 tickLine={false}
                                 axisLine={false}
                                 tickMargin={8}
@@ -125,13 +125,15 @@ function MonthlyGraphChart(_props: unknown, ref: React.Ref<unknown>) {
                             <Tooltip
                                 shared={false}
                                 offset={30}
-                                content={({ active, payload, label }) => {
+                                content={({ active, payload }) => {
                                     if (active && payload && payload.length) {
-                                        const year = payload[0]?.payload?.year;
+                                        const row = payload[0]?.payload;
+                                        const monthName = row?.month;   // "Feb"
+                                        const year = row?.year;         // "2026"
                                         return (
                                             <div className="rounded-lg border border-muted-foreground bg-background p-3 text-base">
                                                 <span className="font-medium text-foreground uppercase">
-                                                    {label}{year ? ` ${year}` : ''}
+                                                    {monthName}{year ? ` ${year}` : ''}
                                                 </span>
                                                 {payload.map((entry, index) => (
                                                     <div key={index} className="flex items-center justify-between">
