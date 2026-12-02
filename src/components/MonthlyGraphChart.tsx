@@ -71,6 +71,7 @@ function MonthlyGraphChart(_props: unknown, ref: React.Ref<unknown>) {
     const chartData = safeData.labels.map((label: string, index: number) => {
         const dt = DateTime.fromFormat(label, "yyyy-MM");
         return {
+            key: label,
             month: dt.toFormat("MMMM").slice(0, 3),
             year: dt.toFormat("yyyy"),
             gastos: safeData.gastosDataset[index],
@@ -114,6 +115,7 @@ function MonthlyGraphChart(_props: unknown, ref: React.Ref<unknown>) {
                                 tickLine={false}
                                 axisLine={false}
                                 tickMargin={8}
+                                tickFormatter={(v) => DateTime.fromFormat(v, "yyyy-MM").toFormat("MMM")}
                             />
                             <YAxis
                                 domain={[0, yAxisDomainMax]}

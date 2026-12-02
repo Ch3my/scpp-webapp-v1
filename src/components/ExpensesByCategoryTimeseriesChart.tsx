@@ -226,7 +226,7 @@ function ExpensesByCategoryTimeseriesChart(props: ExpensesByCategoryTimeseriesCh
                         />
                         <Line
                             dataKey={activeChart}
-                            type="natural"
+                            type="monotone"
                             stroke={`var(--color-${activeChart})`}
                             strokeWidth={2}
                             dot={{
